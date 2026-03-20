@@ -1,19 +1,67 @@
-import { ScrollView , Text, View, Image, TouchableOpacity, StyleSheet, TextInput, Pressable} from "react-native";
+import { ScrollView , Text, View, Image, TouchableOpacity, StyleSheet, TextInput, Pressable, FlatList} from "react-native";
 import FsafeView from "../../components/FsafeView";
+import MessageItem from "../../components/messageItem";
 import React from "react";
 
+const messages = [
+  {
+    id: "1",
+    name: "Jenny Wilson",
+    message: "Let's meet tomorrow!",
+    time: "2 min ago",
+    avatar: require("../../assets/images/Ellipse 66.png"),
+  },
+  {
+    id: "2",
+    name: "Jane Cooper",
+    message: "Hi! How's going on?",
+    time: "1 hour ago",
+    avatar: require("../../assets/images/Ellipse 67.png"),
+  },
+  {
+    id: "3",
+    name: "Theresa Webb",
+    message: "Any plan for Fridays?",
+    time: "1 hour ago",
+    avatar: require("../../assets/images/Ellipse 68.png"),
+  },
+  {
+    id: "4",
+    name: "Jerome Bell",
+    message: "Any plan for Fridays?",
+    time: "18 mins ago",
+    avatar: require("../../assets/images/Ellipse 76.png"),
+  },
+  {
+    id: "5",
+    name: "Arlene McCoy",
+    message: "Its been a while i saw you",
+    time: "30 mins ago",
+    avatar: require("../../assets/images/Ellipse 74.png"),
+  }
+];
+
 const MessageTab = ()=>{
-    const Reel = (source, text)=>{
+    const Reel = ({source, text, style, isMyStory=false})=>{
         return(
-            <Pressable style={{alignItems:'center'}}>
-            <Image style={{height:60, width:60}}  source={source}/>
-            <Text>{text}</Text>
+            <Pressable style={{alignItems:'center', gap:5}}>
+                <View style={styles.imageWrapper}>
+                    <Image style={[style, {borderRadius:35}]}  source={source}
+                        resizeMode="cover"/>
+                        {isMyStory && (
+                        <Image source={require('../../assets/images/Group 149.png')} style={styles.plusIcon}
+                        resizeMode="contain"/>
+                    )}
+                </View>    
+            <Text style={{marginTop:4}}>{text}</Text>
             </Pressable>
+            
         )
-    }
+    };
+    
     return(
         <FsafeView>
-            <View style={{flexDirection:'row', alignSelf:'center', marginTop:20, gap:100, marginLeft:-160}}>
+            <View style={{flexDirection:'row', alignItems:'center', marginTop:20, gap:105, justifyContent:'flex-start'}}>
                 <Image source={require('../../assets/images/Group 3.png')} style={{ height:70, width:70}}/>
                 <Text style={{fontFamily:'bold', fontSize:23}}>Message</Text>
             </View>
@@ -22,19 +70,27 @@ const MessageTab = ()=>{
                 <Image source={require('../../assets/images/Home 4.png')} style={{ height:24, width:24, resizeMode:'contain'}}/>
                 <Text style={styles.input}>Search here</Text>
             </Pressable>
-            </View>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{marginTop:8, gap:10, paddingLeft:20}}>
-                <Reel text={'My Story'} source={require('../../assets/images/Ellipse 59.png')} style={{backgroundColor:'red'}} />
-                <Reel text={'My Story'} source={require('../../assets/images/Ellipse 59.png')}/>
-                <Reel text={'My Story'} source={require('../../assets/images/Ellipse 59.png')}/>
-                <Reel text={'My Story'} source={require('../../assets/images/Ellipse 59.png')}/>
-                <Reel text={'My Story'} source={require('../../assets/images/Ellipse 59.png')}/>
+            </View> 
+            <View>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.reelContainer}>
+                <Reel text={'My Story'} source={require('../../assets/images/Ellipse 59.png')} style={{height:70, width:70}}/>
+                <Reel text={'Julie'} source={require('../../assets/images/Ellipse 60.png')} style={{height:70, width:80}}/>
+                <Reel text={'Darrell'} source={require('../../assets/images/Ellipse 61.png')} style={{height:70, width:70}}/>
+                <Reel text={'Tanya'} source={require('../../assets/images/Ellipse 62.png')} style={{height:70, width:70}}/>
+                <Reel text={'Kristin'} source={require('../../assets/images/Ellipse 64.png')} style={{height:70, width:70}}/>
+                <Reel text={'Tarella'} source={require('../../assets/images/Ellipse 59.png')} style={{height:70, width:70}}/>
             </ScrollView>
+            </View>
+            <FlatList
+                data={messages}
+                renderItem={({ item }) => <MessageItem item={item} />}
+                keyExtractor={(item) => item.id}
+                showsVerticalScrollIndicator={false}/>            
         
         </FsafeView>
     )}
     const styles = StyleSheet.create({
-    inputContainer:{
+      inputContainer:{
         alignSelf:'center',
         flexDirection:'row',
         borderWidth:1,
@@ -52,6 +108,29 @@ const MessageTab = ()=>{
         alignSelf:'center',
         outlineStyle:'none',
         color:'white'
+    },
+    reelPic: {
+        width:70,
+        height:70
+    },
+    imageWrapper: {
+        position:'relative',
+        top:0
+    },
+    plusIcon: {
+        position:'absolute',
+        bottom:-2,
+        right:-2,
+        width:25,
+        height:25,
+        zIndex:10
+    },
+    reelContainer: {
+        marginTop:8,
+        gap:15,
+        alignItems:'flex-start',
+        paddingLeft:20,
+        flexDirection:'row'
     },
 })
     export default MessageTab;

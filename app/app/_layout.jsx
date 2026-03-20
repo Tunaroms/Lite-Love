@@ -21,6 +21,9 @@ const RootLayout=()=>{
       <Stack.Screen name='otp'/>
       <Stack.Screen name='passwordReset'/>
       <Stack.Screen name='(tabs)'/>
+      <Stack.Screen name='chatScreen'/>
+      <Stack.Screen name='settings'/>
+
     </Stack>
   );
 }
