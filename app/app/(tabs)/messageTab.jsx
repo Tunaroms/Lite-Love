@@ -38,7 +38,21 @@ const messages = [
     message: "Its been a while i saw you",
     time: "30 mins ago",
     avatar: require("../../assets/images/Ellipse 74.png"),
-  }
+  },
+  {
+    id: "6",
+    name: "Jane Cooper",
+    message: "Hi! How's going on?",
+    time: "1 hour ago",
+    avatar: require("../../assets/images/Ellipse 67.png"),
+  },
+  {
+    id: "7",
+    name: "Jenny Wilson",
+    message: "Let's meet tomorrow!",
+    time: "2 min ago",
+    avatar: require("../../assets/images/Ellipse 66.png"),
+  },
 ];
 
 const MessageTab = ()=>{

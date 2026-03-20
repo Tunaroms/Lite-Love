@@ -6,7 +6,7 @@ const FsafeView = ({children, bgColor})=>{
     const {width} = Dimensions.get('screen');
 
     return(
-            <SafeAreaView style={{paddingHorizontal: width*0.04, backgroundColor:'white', flex:1,}}>
+            <SafeAreaView style={{marginTop:30, paddingHorizontal:width*0.04, backgroundColor:'white', flex:1,}}>
                 {children}
             </SafeAreaView>
 

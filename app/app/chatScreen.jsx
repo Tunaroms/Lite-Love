@@ -148,6 +148,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
+    marginTop:30
   },
 
   header: {
@@ -193,7 +194,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     backgroundColor: "#ff6b8a",
-    borderRadius: 20,
+    borderRadius: 10,
     paddingHorizontal: 15,
     marginRight: 10,
     height: 40,

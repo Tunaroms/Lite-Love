@@ -142,7 +142,9 @@ const googleHandle =()=>{
     </View>
     <View style={{marginTop:0, flexDirection:'row', gap:10, alignSelf:'center'}}>
         <Text style={{fontFamily:'light', fontSize:14}}>Already have an account?</Text>
-        <Text style={{fontFamily:'medium', fontSize:13}}>Log In</Text>
+        <TouchableOpacity onPress={()=>router.push('/login')}>
+            <Text style={{fontFamily:'medium', fontSize:13}}>Log In</Text>
+        </TouchableOpacity>
     </View>
     <View>
         <Modal animationType='fade' transparent={true} visible={modalVisible} onRequestClose={()=>setModalVisible(false)}>
