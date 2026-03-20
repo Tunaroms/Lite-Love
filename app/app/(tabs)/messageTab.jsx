@@ -1,7 +1,7 @@
 import { ScrollView , Text, View, Image, TouchableOpacity, StyleSheet, TextInput, Pressable, FlatList} from "react-native";
 import FsafeView from "../../components/FsafeView";
 import MessageItem from "../../components/messageItem";
-import React from "react";
+import {useState} from "react";
 
 const messages = [
   {
@@ -56,6 +56,12 @@ const messages = [
 ];
 
 const MessageTab = ()=>{
+    const [searchQuery, setSearchQuery] = useState('');
+
+    const filteredMessages = messages.filter((item) => {
+        return item.name.toLowerCase().includes(searchQuery.toLowerCase());
+    });
+
     const Reel = ({source, text, style, isMyStory=false})=>{
         return(
             <Pressable style={{alignItems:'center', gap:5}}>
@@ -74,17 +80,22 @@ const MessageTab = ()=>{
     };
     
     return(
-        <FsafeView>
+        <FsafeView style={{flex:1}}>
             <View style={{flexDirection:'row', alignItems:'center', marginTop:20, gap:105, justifyContent:'flex-start'}}>
                 <Image source={require('../../assets/images/Group 3.png')} style={{ height:70, width:70}}/>
                 <Text style={{fontFamily:'bold', fontSize:23}}>Message</Text>
             </View>
-            <View>
-            <Pressable style={styles.inputContainer}>
-                <Image source={require('../../assets/images/Home 4.png')} style={{ height:24, width:24, resizeMode:'contain'}}/>
-                <Text style={styles.input}>Search here</Text>
-            </Pressable>
-            </View> 
+            <View style={styles.inputContainer}>
+                <Image 
+                    source={require('../../assets/images/Home 4.png')} 
+                    style={{ height: 24, width: 24, resizeMode: 'contain' }}/>
+                <TextInput
+                    style={styles.input}
+                    placeholder="Search here"
+                    placeholderTextColor="white"
+                    value={searchQuery}
+                    onChangeText={(text) => setSearchQuery(text)}/>
+            </View>
             <View>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.reelContainer}>
                 <Reel text={'My Story'} source={require('../../assets/images/Ellipse 59.png')} style={{height:70, width:70}}/>
@@ -96,11 +107,11 @@ const MessageTab = ()=>{
             </ScrollView>
             </View>
             <FlatList
-                data={messages}
+                data={filteredMessages}
                 renderItem={({ item }) => <MessageItem item={item} />}
                 keyExtractor={(item) => item.id}
-                showsVerticalScrollIndicator={false}/>            
-        
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{paddingBottom:10}}/>            
         </FsafeView>
     )}
     const styles = StyleSheet.create({
@@ -145,6 +156,13 @@ const MessageTab = ()=>{
         alignItems:'flex-start',
         paddingLeft:20,
         flexDirection:'row'
+    },
+    input:{
+        fontFamily:'semibold',
+        fontSize:16,
+        marginLeft:10,
+        flex:1,
+        color:'white'
     },
 })
     export default MessageTab;

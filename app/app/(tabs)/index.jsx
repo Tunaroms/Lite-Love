@@ -1,7 +1,8 @@
-import { View, Text, TouchableOpacity, StyleSheet, Image, TextInput, Pressable} from "react-native";
+import { View, ScrollView, Text, TouchableOpacity, StyleSheet, Image, TextInput, Pressable} from "react-native";
 import FsafeView from "../../components/FsafeView";
 import { useState } from "react";
 import { router } from "expo-router";
+import Feather from '@expo/vector-icons/Feather';
 
 
 const Home =()=>{
@@ -9,7 +10,7 @@ const Home =()=>{
         <FsafeView>
             <View style={{flexDirection:'row', gap:300, alignSelf:'center'}}>
                 <TouchableOpacity onPress={()=>router.back()}>
-                    <Image source={require('../../assets/images/Left2.png')} style={styles.back}/>
+                    <Feather name="log-out" size={24} color="#FF4D6D"/>
                 </TouchableOpacity>
                 <TouchableOpacity>
                     <Image source={require('../../assets/images/Frame 12.png')} style={{width:60, height:30,borderRadius:4, alignSelf:'center'}}/>
@@ -31,6 +32,7 @@ const Home =()=>{
                 <Text style={{fontFamily:'medium', fontSize:13}}>Gallery</Text>
                 <Pressable style={{alignSelf:'center', color:'#FF4D6D', fontFamily:'regular', fontSize:10}}>Add Image</Pressable>
             </View>
+            <ScrollView>
             <View style={{alignSelf:'center', flexDirection:'row', gap:14, marginTop:10}}>
                 <Image source={require('../../assets/images/Rectangle 107.png')} style={{width:105, height:136, alignSelf:'center', borderRadius:5}}/>
                 <Image source={require('../../assets/images/Rectangle 108.png')} style={{width:105, height:136, alignSelf:'center', borderRadius:5}}/>
@@ -41,6 +43,7 @@ const Home =()=>{
                 <Image source={require('../../assets/images/Rectangle 108.png')} style={{width:105, height:136, alignSelf:'center', borderRadius:5}}/>
                 <Image source={require('../../assets/images/Rectangle 108.png')} style={{width:105, height:136, alignSelf:'center', borderRadius:5}}/>
             </View>
+            </ScrollView>
         </FsafeView>
     )}
     const styles = StyleSheet.create({
